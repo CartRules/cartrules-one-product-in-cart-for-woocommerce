@@ -3,7 +3,7 @@
  * Plugin Name:          CartRules One Product in Cart for WooCommerce
  * Plugin URI:           https://cartrules.com/product/cartrules-one-product-in-cart-for-woocommerce/
  * Description:          Restrict the WooCommerce cart to a single product at a time.
- * Version:              1.0.3
+ * Version:              1.1.0
  * Requires at least:    6.5
  * Requires PHP:         7.4
  * Requires Plugins:     woocommerce
@@ -47,6 +47,9 @@ function cartrules_opic_init() {
 	new CartRules_OPIC_Cart_Restriction();
 
 	require_once CARTRULES_OPIC_PLUGIN_DIR . 'includes/cartrules-opic-settings.php';
+
+	require_once CARTRULES_OPIC_PLUGIN_DIR . 'includes/class-cartrules-pro-suggestions.php';
+	CartRules_Pro_Suggestions::init( 'opic', CARTRULES_OPIC_PLUGIN_FILE );
 
 	add_filter( 'woocommerce_get_settings_pages', 'cartrules_opic_register_settings_tab' );
 }
