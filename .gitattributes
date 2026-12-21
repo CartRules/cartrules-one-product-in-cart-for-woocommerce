@@ -2,3 +2,4 @@
 .gitignore export-ignore
 /.github export-ignore
 docs.md export-ignore
+/.wordpress-org/blueprints export-ignore
